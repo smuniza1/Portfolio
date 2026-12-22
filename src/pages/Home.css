@@ -1,49 +1,821 @@
-@import url("https://fonts.googleapis.com/css2?family=Abel&family=Arimo:ital,wght@0,400..700;1,400..700&family=Shrikhand&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Abel&family=Arimo:ital,wght@0,400..700;1,400..700&family=Bebas+Neue&family=Michroma&family=Rubik:ital,wght@0,300..900;1,300..900&family=Shrikhand&family=Tektur:wght@400..900&display=swap');/* ==========================================================================
+   Home page: ported from the Google Stitch design.
+   Everything is scoped to .home-page / .home-* so it can't affect your other
+   pages (your other CSS files also style bare `header`, `main`, etc.).
+   ========================================================================== */
 
-/* ── Page shell ── */
 .home-page {
+  --home-primary: #2238AF;
+  --home-on-primary: #ffffff;
+  --home-primary-container: #dae1ff;
+  --home-on-primary-container: #001849;
+  --home-surface: #f1ece0;
+  --home-surface-low: #f1ece0;
+  --home-surface-lowest: #fcf9f2;
+  --home-on-surface: #1c1b18;
+  --home-on-surface-variant: #49463e;
+  --home-outline-variant: #cec6b4;
+
+  --home-display: "Bebas Neue", Impact, sans-serif;
+  --home-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --home-mono: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --home-section: 64px;
+  --home-gutter: 24px;
+
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 0 clamp(24px, 5vw, 80px);
-  box-sizing: border-box;
+  background: var(--home-surface);
+  color: var(--home-on-surface);
+  font-family: var(--home-body);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-.home-header {
-  position: relative;
-  padding: 1rem 0;
-  min-height: 60px;
+.home-page *,
+.home-page *::before,
+.home-page *::after {
+  box-sizing: border-box;
 }
 
-/* ── Hero ── */
-.home-hero {
+/* local reset (your global CSS styles bare h1/ul/header/etc. on other pages).
+   :where() keeps the specificity at zero so the .home-* classes below always win. */
+:where(.home-page) :where(h1, h2, h3, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.home-page) ul {
+  list-style: none;
+}
+
+:where(.home-page) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.home-page) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.home-page :focus-visible {
+  outline: 2px solid var(--home-primary);
+  outline-offset: 3px;
+}
+
+.home-container {
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.home-main {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 40px 0 20px;
 }
 
-/* Tagline above name */
-.home-tagline {
-  font-family: "Abel", sans-serif;
-  font-size: clamp(14px, 2vw, 20px);
-  color: var(--salmon);
-  letter-spacing: 0.18em;
+/* ── Shared type ── */
+.home-label {
+  font-family: var(--home-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.25px;
   text-transform: uppercase;
-  margin: 0 0 24px 4px;
-  opacity: 0;
-  animation: fadeUp 0.6s ease forwards;
-  animation-delay: 0ms;
+  color: var(--home-primary);
+}
+
+.home-text-muted {
+  color: var(--home-on-surface-variant);
+}
+
+.home-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.home-heading-xl {
+  font-family: var(--home-body); /* bold sans, same as the Project Directory heading */
+  font-size: clamp(28px, 4.4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--home-primary);
+}
+
+.home-heading {
+  font-size: clamp(24px, 3.2vw, 36px);
+  line-height: 1.17;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+  color: var(--home-primary);
+  text-wrap: balance;
+}
+
+.home-heading-lg {
+  font-size: clamp(24px, 3.2vw, 36px);
+  line-height: 1.17;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.home-heading-md {
+  margin-bottom: 4px;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--home-primary);
+}
+
+/* ── Pills & buttons ── */
+.home-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px;
+  border: 2px solid var(--home-primary);
+  border-radius: 9999px;
+  background: var(--home-surface);
+  color: var(--home-primary);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.home-corner-button {
+  font-family: var(--home-display);
+}
+
+.home-pill--brand {
+  background: transparent;
+  transition: background-color 150ms ease-out;
+}
+
+.home-pill--brand:hover {
+  background: var(--home-primary-container);
+}
+
+.home-pill--static {
+  height: 32px;
+  padding-inline: 24px;
+    margin: 0 auto;
+
+}
+
+.home-pill--small {
+  padding-inline: 16px;
+  text-transform: none;
+}
+
+/* small outlined pill at the top-left of each directory group */
+.directory-card-header {
+  height: 28px;
+  padding-inline: 14px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding-inline: 24px;
+  border: 2px solid var(--home-primary);
+  border-radius: 9999px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.home-button--primary {
+  background: var(--home-primary);
+  color: var(--home-on-primary);
+}
+
+.home-button--primary:hover {
+  background: var(--home-on-primary-container);
+  border-color: var(--home-on-primary-container);
+}
+
+.home-button--outline {
+  background: var(--home-surface);
+  color: var(--home-primary);
+}
+
+.home-button--outline:hover {
+  background: var(--home-primary-container);
+}
+
+.home-button--light {
+  border-color: var(--home-on-primary);
+  background: transparent;
+  color: var(--home-on-primary);
+}
+
+.home-button--light:hover {
+  background: var(--home-on-primary);
+  color: var(--home-primary);
+}
+
+/* ==========================================================================
+   Header (overrides your global `header` rules)
+   ========================================================================== */
+.home-page .home-header {
+  position: static;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-bottom: 1px solid var(--home-outline-variant);
+  background: var(--home-surface);
+  color: var(--home-primary);
+}
+
+.home-header-inner {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
 }
 
+.home-header-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
 
+.home-availability {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
 
-/* ── Echo name (from App.css — kept here for self-containment) ── */
+.home-availability-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--home-primary);
+}
+
+.home-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 16px;
+  border-radius: 9999px;
+  color: var(--home-primary);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+/* hover: text turns near-black (no background) */
+.home-nav-link:hover {
+  color: var(--home-on-surface);
+}
+
+.home-nav-cta {
+  height: auto;
+  padding-block: 8px;
+}
+
+/* navbar "Get in touch": light blue pill with the navbar's blue text */
+.home-nav-cta.home-button--primary {
+  border-color: var(--home-primary-container);
+  background: var(--home-primary-container);
+  color: var(--home-primary);
+}
+
+/* hover: background stays the same, text turns near-black like the nav links */
+.home-nav-cta.home-button--primary:hover {
+  border-color: var(--home-primary-container);
+  background: var(--home-primary-container);
+  color: var(--home-on-surface);
+}
+
+@media (min-width: 1200px) {
+  .home-availability {
+    display: inline-flex;
+  }
+}
+
+/* below this width the links move into the "Menu" dropdown (SiteShell.css) */
+@media (max-width: 899px) {
+  .home-nav {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.home-hero {
+  padding-top: 32px;
+  padding-bottom: var(--home-section);
+}
+
+.home-hero-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 32px;
+  text-align: center;
+}
+
+.home-hero-title {
+  font-family: var(--home-display);
+  font-size: clamp(44px, 12vw, 104px);
+  line-height: 0.93;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--home-primary);
+  text-wrap: balance;
+}
+
+.home-hero-meta-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* rotating role: every role sits in one grid cell, only one is visible */
+.home-role-rotator {
+  display: inline-grid;
+  text-align: center;
+}
+
+.home-role-rotator span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.home-role-rotator span.is-on {
+  opacity: 1;
+}
+
+.home-hero-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+  padding-top: 32px;
+}
+
+.home-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* biography centered under your name */
+  gap: 24px;
+  width: 100%;
+  max-width: 640px; /* narrower biography: change this number to make it wider or narrower */
+  justify-self: center;
+  text-align: center;
+}
+
+.home-hero-lead {
+  max-width: 65ch;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--home-on-surface-variant);
+  text-wrap: pretty;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 40px;
+}
+
+/* hero links: plain underlined text, so the "Designer & Artist" pill is the only rounded shape */
+.home-text-link {
+  display: inline-block;
+  padding-block: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--home-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-underline-offset 150ms ease-out;
+}
+
+.home-text-link span {
+  display: inline-block; /* keeps the arrow out of the underline */
+  margin-left: 6px;
+  transition: transform 150ms ease-out;
+}
+
+.home-text-link:hover {
+  text-underline-offset: 3px;
+}
+
+.home-text-link:hover span {
+  transform: translateX(3px);
+}
+
+a.home-text-link[href="#directory"]:hover span {
+  transform: translateY(3px);
+}
+
+.home-hero-photo {
+  display: flex;
+  justify-content: center;
+}
+
+.home-portrait-frame {
+  width: 100%;
+  max-width: 384px;
+  padding: 16px;
+  border: 2px solid var(--home-primary);
+  border-radius: 0; /* sharp corners on all images */
+  background: var(--home-surface-lowest);
+}
+
+/* arch-shaped portrait, echoing your original tombstone frames */
+.home-portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 0; /* sharp corners on all images */
+  background: var(--home-primary-container);
+}
+
+@media (min-width: 768px) {
+  .home-container {
+    padding-inline: 32px;
+  }
+
+  .home-hero-meta-row {
+    flex-direction: row;
+  }
+
+  .home-hero-body {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 32px;
+  }
+
+  .home-hero-copy {
+    grid-column: 1 / -1; /* full width now that the portrait is gone */
+  }
+
+  .home-hero-photo {
+    grid-column: span 5;
+  }
+}
+
+/* ==========================================================================
+   Project directory
+   ========================================================================== */
+.home-directory {
+  padding-block: var(--home-section);
+  background: #ebe5d7; /* a tad darker than the page (#f1ece0) to set the directory apart */
+}
+
+/* the group blocks and their pills sit on the darker band, not on page-colored boxes */
+.home-directory .home-directory-card,
+.home-directory .directory-card-header {
+  background: transparent;
+}
+
+.home-directory-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.home-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .home-section-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.home-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-filter-pill {
+  padding: 4px 16px;
+  border: 1px solid var(--home-primary);
+  border-radius: 9999px;
+  background: var(--home-surface);
+  color: var(--home-primary);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.home-filter-pill:hover {
+  background: var(--home-primary-container);
+}
+
+.home-filter-pill.is-active,
+.home-filter-pill.is-active:hover {
+  background: var(--home-primary);
+  color: var(--home-on-primary);
+}
+
+.home-directory-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .home-directory-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.home-directory-card {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 16px;
+  padding: 24px 0; /* no box, so the rows line up with the page edge */
+  background: var(--home-surface);
+}
+
+.home-directory-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.home-directory-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding-inline: 8px;
+  border-radius: 9999px;
+  background: var(--home-primary-container);
+  color: var(--home-on-primary-container);
+  font-family: var(--home-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-row-list > li + li {
+  border-top: 1px solid var(--home-outline-variant);
+}
+
+.home-row-list > li {
+  padding-block: 8px;
+}
+
+.home-row-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 4px;
+  border-radius: 4px;
+  text-align: left;
+  transition: background-color 150ms ease-out;
+}
+
+.home-row-link:hover {
+  background: var(--home-primary-container);
+}
+
+.home-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.home-row-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--home-primary);
+}
+
+.home-row-subtitle {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--home-on-surface-variant);
+}
+
+.home-row-action {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Selected work
+   ========================================================================== */
+.home-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-block: var(--home-section);
+}
+
+.home-showcase-note {
+  max-width: 384px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--home-on-surface-variant);
+}
+
+.home-showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .home-showcase-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .home-showcase-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.home-showcase-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid var(--home-primary);
+  border-radius: 16px;
+  background: var(--home-surface-lowest);
+  transition: transform 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.home-showcase-card:hover {
+  transform: translateY(-4px);
+}
+
+.home-showcase-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 2px solid var(--home-primary);
+  background: var(--home-primary-container);
+}
+
+.home-showcase-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+}
+
+.home-showcase-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.home-showcase-card-header h3 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--home-primary);
+}
+
+.home-showcase-card-header .home-label {
+  flex-shrink: 0;
+}
+
+.home-showcase-card-body p {
+  color: var(--home-on-surface-variant);
+}
+
+/* ==========================================================================
+   Experience & toolkit
+   ========================================================================== */
+.home-experience {
+  padding-bottom: var(--home-section);
+}
+
+.home-experience-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding: 32px;
+  border: 2px solid var(--home-primary);
+  border-radius: 16px;
+  background: var(--home-surface-low);
+}
+
+@media (min-width: 768px) {
+  .home-experience-panel {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.home-experience-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home-experience-column .home-eyebrow,
+.home-experience-column .home-heading-md {
+  margin-bottom: 0;
+}
+
+.home-experience-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.home-toolkit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-toolkit-tags li {
+  padding: 4px 16px;
+  border: 1px solid var(--home-primary);
+  border-radius: 9999px;
+  background: var(--home-surface);
+  color: var(--home-primary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ==========================================================================
+   Kept from your original Home.css, in case EchoName is used elsewhere
+   ========================================================================== */
 .echo-wrap {
   position: relative;
   width: 100%;
@@ -72,145 +844,6 @@
   -webkit-text-stroke: 0;
 }
 
-/* ── Nav links ── */
-.home-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  border-top: 1px solid rgba(0, 28, 153, 0.15);
-  margin: 300px 0 0;
-}
-
-.home-nav-link {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 4px;
-  border-bottom: 1px solid rgba(0, 28, 153, 0.15);
-  text-decoration: none;
-  color: var(--navy-blue);
-  font-family: "Arimo", sans-serif;
-  font-size: clamp(18px, 3vw, 28px);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  transition: color 0.2s, padding-left 0.2s;
-
-  opacity: 0;
-  animation: fadeUp 0.5s ease forwards;
-}
-
-.home-nav-link:hover {
-  color: var(--salmon);
-  padding-left: 12px;
-}
-
-.home-nav-link:hover .home-nav-arrow {
-  opacity: 1;
-  transform: translateX(4px);
-}
-
-.home-nav-index {
-  font-family: "Abel", sans-serif;
-  font-size: clamp(11px, 1.2vw, 14px);
-  color: var(--golden-yellow);
-  letter-spacing: 0.1em;
-  min-width: 24px;
-  padding-top: 2px;
-}
-
-.home-nav-label {
-  flex: 1;
-}
-
-.home-nav-arrow {
-  font-size: clamp(16px, 2vw, 22px);
-  opacity: 0;
-  transition: opacity 0.2s, transform 0.2s;
-  color: var(--salmon);
-}
-
-/* ── Footer ── */
-.home-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 28px 4px 36px;
-  font-family: "Abel", sans-serif;
-  font-size: 14px;
-  letter-spacing: 0.08em;
-  color: rgba(0, 28, 153, 0.45);
-  text-transform: uppercase;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.home-contact-link {
-  color: var(--navy-blue);
-  text-decoration: none;
-  font-weight: 600;
-  border-bottom: 1px solid var(--golden-yellow);
-  padding-bottom: 1px;
-  transition: color 0.2s;
-}
-
-.home-contact-link:hover {
-  color: var(--salmon);
-}
-
-/* Animated rotating tagline */
-.tagline-rotating-wrap {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  height: 1.2em;
-  vertical-align: bottom;
-  /* width is locked in JS to the widest title, preventing clipping */
-}
-
-.tagline-measure {
-  position: absolute;
-  visibility: hidden;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.tagline-word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.tagline-word.slide-out {
-  animation: taglineSlideOut 0.4s ease forwards;
-}
-
-.tagline-word.slide-in {
-  position: absolute;
-  left: 0;
-  animation: taglineSlideIn 0.4s ease forwards;
-}
-
-@keyframes taglineSlideOut {
-  from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 0; transform: translateY(-14px); }
-}
-
-@keyframes taglineSlideIn {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes echoReveal {
   from {
     opacity: 0;
@@ -220,19 +853,47 @@
   }
 }
 
-/* ── Responsive ── */
+@media (prefers-reduced-motion: reduce) {
+  .home-role-rotator span,
+  .home-showcase-card,
+  .home-row-link,
+  .home-button,
+  .home-filter-pill,
+  .home-text-link,
+  .home-text-link span {
+    transition: none;
+  }
+}
+/* ==========================================================================
+   Project directory type: bold geometric sans instead of the tall display font
+   ========================================================================== */
+.home-directory-title {
+  font-family: var(--home-body);
+  font-size: clamp(28px, 4.4vw, 48px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
 
-@media (max-width: 768px) {
-  .home-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
+.home-directory .home-row-title {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+}
 
-  .home-nav-link {
-    padding: 14px 4px;
-  }
-  .home-nav {
-    margin: 80px 0 0;
-  }
+/* the Gallery / Live site / Watch labels on the right, in the same sans */
+.home-directory .home-row-action {
+  font-family: var(--home-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* thin, light full-width line between the hero and the project directory */
+.home-divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--home-outline-variant);
 }

@@ -1,0 +1,733 @@
+/* ==========================================================================
+   Shared layout for brand project pages (from the Stitch "creative brief" design).
+   Colors, fonts, header, footer and buttons come from Home.css (.home-page).
+   ========================================================================== */
+
+/* Home.css doesn't reset these, so clear the browser defaults here */
+:where(.brief-page) :where(dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+/* space between sections: the only thing separating them (no divider lines) */
+.brief-main {
+  --brief-gap: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--brief-gap);
+  padding-block: 64px 96px;
+}
+
+@media (min-width: 768px) {
+  .brief-main {
+    --brief-gap: 120px;
+  }
+}
+
+/* ── Title ── */
+.brief-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.brief-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.brief-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brief-back-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.brief-title {
+  font-family: var(--home-body); /* bold sans, same as the Project Directory heading */
+  font-size: clamp(36px, 6.5vw, 80px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--home-primary);
+}
+
+/* ── Dossier: client card + brief summary ── */
+.brief-dossier {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+/* no box around either card: the content sits straight on the page */
+.brief-client-card,
+.brief-summary-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brief-client-cover {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0; /* sharp corners on all images */
+}
+
+.brief-client-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brief-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brief-summary-text {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--home-on-surface);
+  text-wrap: balance;
+}
+
+.brief-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  padding-top: 8px;
+}
+
+.brief-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brief-fact-value {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--home-on-surface);
+}
+
+@media (min-width: 640px) {
+  .brief-facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .brief-dossier {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .brief-client-card {
+    grid-column: span 4;
+  }
+
+  .brief-summary-card {
+    grid-column: span 8;
+  }
+
+  .brief-summary-text {
+    font-size: 36px;
+    line-height: 42px;
+    letter-spacing: -0.5px;
+  }
+}
+
+/* ── Objective + direction rows ── */
+.brief-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brief-gap);
+}
+
+.brief-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.brief-row-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brief-row-title {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--home-on-surface);
+}
+
+.brief-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 65ch;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--home-on-surface);
+  text-wrap: pretty;
+}
+
+.brief-muted {
+  color: var(--home-on-surface); /* same as the first paragraph */
+}
+
+.brief-points {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.brief-point {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brief-point-title {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--home-primary);
+}
+
+.brief-point-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--home-on-surface);
+  text-wrap: pretty;
+}
+
+/* Inspiration credit under Direction: an embedded page plus a link to it */
+.brief-embed {
+  height: 560px;
+  border: 1px solid var(--home-outline-variant, rgba(0, 0, 0, 0.12));
+  overflow: hidden;
+  background: #fff;
+}
+
+.brief-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.brief-embed-link {
+  align-self: flex-start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .brief-points {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .brief-row {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .brief-row-heading {
+    grid-column: span 4;
+  }
+
+  .brief-row-body {
+    grid-column: span 8;
+  }
+}
+
+/* ── Image sections ── */
+.brief-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* a section that carries on under the previous one (e.g. stories under posts) sits close to it */
+.brief-section--continues {
+  margin-top: calc(32px - var(--brief-gap));
+}
+
+/* a new group inside the same section (e.g. "Tickets") gets more room, but less than a new section */
+.brief-section--continues:has(> .brief-subheading) {
+  margin-top: calc(72px - var(--brief-gap));
+}
+
+/* black heading right above a group of images */
+.brief-subheading {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--home-on-surface);
+}
+
+@media (min-width: 768px) {
+  .brief-subheading {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}
+
+/* short line of text under a subheading, above its images */
+.brief-intro-text {
+  max-width: 65ch;
+  margin-top: -12px;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--home-on-surface);
+  text-wrap: pretty;
+}
+
+.brief-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brief-section-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.brief-section-title {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--home-on-surface);
+}
+
+.brief-meta {
+  color: var(--home-on-surface-variant);
+}
+
+@media (min-width: 640px) {
+  .brief-section-header {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 768px) {
+  .brief-section-title {
+    font-size: 36px;
+    line-height: 42px;
+    letter-spacing: -0.5px;
+  }
+}
+
+.brief-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .brief-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .brief-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.brief-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brief-caption {
+  color: var(--home-on-surface-variant);
+  text-transform: none;
+}
+
+/* clickable image tile (opens the full-size viewer) */
+.brief-thumb {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0; /* sharp corners on all images */
+  background: var(--home-surface-lowest);
+  cursor: zoom-in;
+}
+
+.brief-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease-out, opacity 200ms ease-out;
+}
+
+.brief-thumb:hover img {
+  transform: scale(1.03);
+  opacity: 0.9;
+}
+
+/* images that link out (e.g. to Instagram) show a pointer instead of the zoom cursor */
+.brief-thumb--link {
+  cursor: pointer;
+}
+
+.brief-thumb--square {
+  aspect-ratio: 1 / 1;
+}
+
+/* columns: 2 — two images per row on wider screens */
+@media (min-width: 1024px) {
+  .brief-grid--two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* columns: 3 — three images per row on wider screens */
+@media (min-width: 1024px) {
+  .brief-grid--three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* columns: 1 — a single image across the full width */
+.brief-grid.brief-grid--one {
+  grid-template-columns: 1fr;
+}
+
+/* fit: "contain" — the whole image sits inside an even tile, nothing cut off */
+.brief-grid--contain .brief-thumb img {
+  object-fit: contain;
+}
+
+/* split: subheading on the left, write-up on the right (like the Direction section) */
+.brief-group-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.brief-group-head .brief-intro-text {
+  margin-top: 0;
+}
+
+/* several paragraphs beside a subheading */
+.brief-intro-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* more room between a section heading and its first write-up, and between write-up groups */
+.brief-section-header + .brief-group-head {
+  margin-top: 24px;
+}
+
+/* …but a label on its own (e.g. "02 / Direction" above "Inspiration") sits as close to its
+   subheading as "03 / Deliverables" does to "Greeting Cards" */
+.brief-section-header--label-only + .brief-group-head {
+  margin-top: 0;
+}
+
+.brief-section--continues:has(> .brief-group-head) {
+  margin-top: calc(96px - var(--brief-gap));
+}
+
+@media (min-width: 768px) {
+  .brief-group-head {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: baseline;
+  }
+
+  .brief-group-head .brief-subheading {
+    grid-column: span 4;
+  }
+
+  .brief-group-head .brief-intro-text {
+    grid-column: span 8;
+  }
+}
+
+/* "grid" layout: each image keeps its real shape (nothing cropped) */
+.brief-grid--natural {
+  align-items: start;
+}
+
+.brief-thumb--natural img {
+  height: auto;
+}
+
+/* "feature" layout: one image beside a short write-up */
+.brief-feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.brief-feature-media .brief-thumb {
+  max-width: 480px;
+}
+
+/* set `aspect` on a feature section (e.g. "9 / 16" for a story) to crop it to that shape */
+.brief-feature-media .brief-thumb--shaped {
+  max-width: 320px;
+}
+
+@media (min-width: 768px) {
+  .brief-feature {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .brief-feature-media {
+    grid-column: span 5;
+  }
+
+  .brief-feature-text {
+    grid-column: span 7;
+  }
+}
+
+/* wide feature: image across the full page width, text underneath */
+.brief-feature--wide {
+  grid-template-columns: 1fr;
+}
+
+.brief-feature--wide .brief-feature-media,
+.brief-feature--wide .brief-feature-text {
+  grid-column: 1 / -1;
+}
+
+.brief-feature--wide .brief-feature-media .brief-thumb {
+  max-width: none;
+}
+
+/* browser: { address } on a feature section shows the image in a browser window,
+   the same as the Web Design page */
+.brief-browser {
+  overflow: hidden;
+  border: 2px solid var(--portfolio-blue, #000);
+  border-radius: 16px;
+  background: var(--portfolio-surface-lowest, var(--home-surface-lowest));
+}
+
+.brief-browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 16px;
+  border-bottom: 2px solid var(--portfolio-blue, #000);
+  background: var(--portfolio-surface-low, var(--home-surface-low, var(--home-surface)));
+}
+
+.brief-browser-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.brief-browser-dots span {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--portfolio-blue, #000);
+  border-radius: 50%;
+}
+
+.brief-browser-address {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  text-transform: none;
+}
+
+.brief-browser-visit {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.brief-browser-visit:hover {
+  text-decoration: underline;
+}
+
+.brief-thumb.brief-thumb--browser img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* browser: { live: true } — the real site, scrollable inside the window */
+.brief-browser-live {
+  aspect-ratio: 16 / 9;
+  background: #fff;
+}
+
+.brief-browser-live iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* on phones a 16:9 window is too short to scroll a site comfortably */
+@media (max-width: 767px) {
+  .brief-browser-live {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* no zoom on hover, like the Web Design page */
+.brief-thumb--browser:hover img {
+  transform: none;
+  opacity: 1;
+}
+
+/* let the long address shrink instead of pushing the window wider than a phone screen */
+.brief-feature-media {
+  min-width: 0;
+}
+
+.brief-feature--wide .brief-feature-media .brief-browser .brief-thumb {
+  max-width: none;
+}
+
+/* ── Full-size viewer (same look as the Graphic Design page) ── */
+.brief-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.brief-lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 0; /* sharp corners on all images */
+}
+
+.brief-lightbox-close,
+.brief-lightbox-arrow {
+  position: absolute;
+  z-index: 5001;
+  color: #fff;
+  line-height: 1;
+}
+
+.brief-lightbox-close {
+  top: 16px;
+  right: 24px;
+  font-size: 44px;
+}
+
+.brief-lightbox-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 10px 16px;
+  font-size: 44px;
+}
+
+.brief-lightbox-arrow--prev {
+  left: 16px;
+}
+
+.brief-lightbox-arrow--next {
+  right: 16px;
+}
+
+@media (max-width: 768px) {
+  .brief-lightbox-close {
+    top: 8px;
+    right: 14px;
+    font-size: 34px;
+  }
+
+  .brief-lightbox-arrow {
+    padding: 8px 10px;
+    font-size: 30px;
+  }
+
+  .brief-lightbox-arrow--prev {
+    left: 4px;
+  }
+
+  .brief-lightbox-arrow--next {
+    right: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brief-thumb img {
+    transition: none;
+  }
+
+  .brief-thumb:hover img {
+    transform: none;
+  }
+}
+/* "row" layout: images side by side at the same height, each at its real shape */
+.brief-grid.brief-grid--row {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 640px) {
+  .brief-grid.brief-grid--row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+/* an embedded post (e.g. an Instagram reel) in place of a picture */
+.brief-thumb--embed {
+  background: #fff;
+}
+
+.brief-thumb--embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

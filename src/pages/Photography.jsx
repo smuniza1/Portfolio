@@ -1,173 +1,135 @@
-import { useState, useMemo } from "react";
+import { useEffect, useState } from "react";
+import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
+import "./Home.css";
 import "./Photography.css";
-import PageTitle from "../components/PageTitle";
-import { Link } from "react-router-dom";
+import { CloseIcon, NextIcon, PrevIcon } from "../components/LightboxIcons";
+import useLightboxSwipe from "../components/useLightboxSwipe";
 
 /**
- * Add your photos here.
- * Each entry needs:
- *   src   – path to the image (e.g. "/images/photo-1.jpg")
- *   title – short display name shown in the overlay / lightbox
- *   category – one of the CATEGORIES keys below (used for filtering)
+ * Every photo, in the order it appears. Photos from the same event sit
+ * together. `alt` is only for screen readers; no text is shown on the page.
+ * To add a photo, add a line here.
  */
-const photos = [
-  // ── portraits ──────────────────────────────────────────────────────
-  { src: "/images/Photography/global-cyber-may-25.jpeg",  title: "Global Cyber Innovation Summit 2025",       category: "events" },
-  { src: "/images/Photography/global-cyber-may-25-2.jpeg",  title: "Global Cyber Innovation Summit 2025",    category: "events" },
-  { src: "/images/Photography/global-cyber-may-25-3.jpeg",  title: "Global Cyber Innovation Summit 2025",      category: "events" },
-  { src: "/images/Photography/global-cyber-may-25-4.jpeg",  title: "Global Cyber Innovation Summit 2025",      category: "events" },
-  { src: "/images/Photography/global-cyber-5.jpeg",  title: "Global Cyber Innovation Summit 2025",      category: "events" },
-
-  // ── street ─────────────────────────────────────────────────────────
-  { src: "/images/Photography/ooda-24-1.jpeg",    title: "OODAcon 2024",   category: "events" },
-  { src: "/images/Photography/ooda-24-2.jpeg",    title: "OODAcon 2024",         category: "events" },
-  { src: "/images/Photography/ooda-24-3.jpeg",    title: "OODAcon 2024",       category: "events" },
-
-  // ── nature ─────────────────────────────────────────────────────────
-  { src: "/images/Photography/icvf-24-1.jpg",    title: "ICVF 2024",      category: "events" },
-  { src: "/images/Photography/icvf-24-2.jpg",    title: "ICVF 2024",    category: "events" },
-  { src: "/images/Photography/icvf-24-3.jpg",    title: "ICVF 2024",    category: "events" },
-  { src: "/images/Photography/icvf-24-4.jpg",    title: "ICVF 2024",    category: "events" }
+const events = [
+  {
+    alt: "Global Cyber Innovation Summit 2025",
+    files: [
+      "global-cyber-may-25.jpeg",
+      "global-cyber-may-25-2.jpeg",
+      "global-cyber-may-25-3.jpeg",
+      "global-cyber-may-25-4.jpeg",
+      "global-cyber-5.jpeg",
+    ],
+  },
+  { alt: "OODAcon 2024", files: ["ooda-24-1.jpeg", "ooda-24-2.jpeg", "ooda-24-3.jpeg"] },
+  { alt: "ICVF 2024", files: ["icvf-24-1.jpg", "icvf-24-2.jpg", "icvf-24-3.jpg", "icvf-24-4.jpg"] },
 ];
- 
-const CATEGORIES = [
-  { key: "events",    label: "EVENTS" }
-];
+
+const photos = events.flatMap((event) =>
+  event.files.map((file, i) => ({
+    src: `/images/Photography/${file}`,
+    alt: `${event.alt}, photo ${i + 1}`,
+  }))
+);
 
 export default function Photography({ openNav }) {
-  const [activeFilter, setActiveFilter] = useState("all");
-  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState(null);
+  const total = photos.length;
+  const current = openIndex === null ? null : photos[openIndex];
 
-  // Filter to the currently visible photos
-  const visible = useMemo(
-    () =>
-      activeFilter === "all"
-        ? photos
-        : photos.filter((p) => p.category === activeFilter),
-    [activeFilter]
-  );
+  const close = () => setOpenIndex(null);
+  const showPrev = () => setOpenIndex((i) => (i - 1 + total) % total);
+  const showNext = () => setOpenIndex((i) => (i + 1) % total);
+  // phones: swipe left/right to move between images
+  const { swipeHandlers, swipeStyle } = useLightboxSwipe({
+    onPrev: showPrev,
+    onNext: showNext,
+    enabled: openIndex !== null && total > 1,
+  });
 
-  // Lightbox helpers
-  const openLightbox = (idx) => setLightboxIndex(idx);
-  const closeLightbox = () => setLightboxIndex(null);
-
-  const showPrev = (e) => {
-    e.stopPropagation();
-    setLightboxIndex((i) => (i - 1 + visible.length) % visible.length);
-  };
-
-  const showNext = (e) => {
-    e.stopPropagation();
-    setLightboxIndex((i) => (i + 1) % visible.length);
-  };
-
-  const currentPhoto = lightboxIndex !== null ? visible[lightboxIndex] : null;
-
-  // Close on Escape key
-  const handleKeyDown = (e) => {
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") setLightboxIndex((i) => (i - 1 + visible.length) % visible.length);
-    if (e.key === "ArrowRight") setLightboxIndex((i) => (i + 1) % visible.length);
-  };
+  // keyboard: Escape closes, arrows move
+  useEffect(() => {
+    if (openIndex === null) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openIndex]);
 
   return (
-    <div className="photography-page" onKeyDown={handleKeyDown} tabIndex={-1}>
-      <header>
-        <p id="menu-icon" onClick={openNav}>☰</p>
-        <Link to="/" className="site-header">
-          <h1>Muniza Siddiqui</h1>
-        </Link>
-      </header>
+    <div className="home-page photography-page">
+      <SiteHeader openNav={openNav} />
 
-      <PageTitle title="PHOTOGRAPHY" />
-
-      <main className="photography-main">
-        <div className="photo-content">
-          {/* Category filter pills */}
-          <nav className="photo-filters" aria-label="Filter by category">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.key}
-                className={`filter-pill${activeFilter === cat.key ? " active" : ""}`}
-                onClick={() => setActiveFilter(cat.key)}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </nav>
-
-          {/* Masonry photo grid */}
-          {visible.length === 0 ? (
-            <p className="photo-empty">No photos in this category yet.</p>
-          ) : (
-            <div className="photo-grid">
-              {visible.map((photo, idx) => (
-                <div
-                  key={photo.src}
-                  className="photo-item"
-                  onClick={() => openLightbox(idx)}
-                  role="button"
-                  aria-label={`Open ${photo.title}`}
-                  tabIndex={0}
-                  onKeyDown={(e) => e.key === "Enter" && openLightbox(idx)}
-                >
-                  <img src={photo.src} alt={photo.title} loading="lazy" />
-                  <div className="photo-overlay">
-                    <p className="photo-overlay-title">{photo.title}</p>
-                    <p className="photo-overlay-cat">{photo.category}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+      <main id="top" className="home-container home-main photography-main">
+        <div className="photography-title-block">
+          <h1 className="photography-title">Photography</h1>
+          <p className="photography-intro">
+            Event photography from conferences and summits.
+          </p>
         </div>
+
+        <section className="photography-grid" aria-label="Photography gallery">
+          {photos.map((photo, index) => (
+            <button
+              key={photo.src}
+              type="button"
+              className="photography-tile"
+              onClick={() => setOpenIndex(index)}
+              aria-label={`View larger: ${photo.alt}`}
+            >
+              <img src={photo.src} alt={photo.alt} loading="lazy" className="photography-tile-image" />
+            </button>
+          ))}
+        </section>
       </main>
 
-      {/* Lightbox */}
-      {currentPhoto && (
+      <SiteFooter />
+
+      {current && (
         <div
-          className="photo-lightbox-overlay"
-          onClick={closeLightbox}
+          className="photography-lightbox"
+          {...swipeHandlers}
           role="dialog"
           aria-modal="true"
           aria-label="Photo viewer"
+          onClick={close}
         >
-          <button
-            className="photo-lightbox-close"
-            onClick={closeLightbox}
-            aria-label="Close"
-          >
-            &times;
+          <button type="button" className="photography-lightbox-close lightbox-button" onClick={close} aria-label="Close">
+            <CloseIcon />
           </button>
-
           <button
-            className="photo-lightbox-arrow photo-lightbox-arrow-left"
-            onClick={showPrev}
+            type="button"
+            className="photography-lightbox-arrow photography-lightbox-arrow--prev lightbox-button"
+            onClick={(e) => {
+              e.stopPropagation();
+              showPrev();
+            }}
             aria-label="Previous photo"
           >
-            &#10094;
+            <PrevIcon />
           </button>
-
           <button
-            className="photo-lightbox-arrow photo-lightbox-arrow-right"
-            onClick={showNext}
+            type="button"
+            className="photography-lightbox-arrow photography-lightbox-arrow--next lightbox-button"
+            onClick={(e) => {
+              e.stopPropagation();
+              showNext();
+            }}
             aria-label="Next photo"
           >
-            &#10095;
+            <NextIcon />
           </button>
-
-          <div
-            className="photo-lightbox-content"
+          <img
+            src={current.src}
+            alt={current.alt}
+            className="photography-lightbox-image"
+            style={swipeStyle}
             onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              className="photo-lightbox-image"
-              src={currentPhoto.src}
-              alt={currentPhoto.title}
-            />
-            <p className="photo-lightbox-caption">{currentPhoto.title}</p>
-            <p className="photo-lightbox-cat">{currentPhoto.category}</p>
-          </div>
+          />
         </div>
       )}
     </div>

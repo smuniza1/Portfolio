@@ -1,10 +1,356 @@
-@import url("https://fonts.googleapis.com/css2?family=Abel&family=Arimo:ital,wght@0,400..700;1,400..700&family=Pixelify+Sans:wght@400..700&family=Shrikhand&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Abel&family=Arimo:ital,wght@0,400..700;1,400..700&family=Bebas+Neue&family=Michroma&family=Rubik:ital,wght@0,300..900;1,300..900&family=Shrikhand&family=Tektur:wght@400..900&display=swap');/* ==========================================================================
+/* ==========================================================================
+   Web design page (ported from the Stitch design).
+   Colours and fonts come from the --portfolio-* tokens in
+   components/SiteShell.css. Classes are scoped to this page.
+   ========================================================================== */
 
-.webdesign-page {
-  width: 100%;
-  margin-bottom: 100px;
+.webdesign-showcase {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--portfolio-page);
+  color: var(--portfolio-text);
+  font-family: var(--portfolio-font-body);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
+.webdesign-showcase *,
+.webdesign-showcase *::before,
+.webdesign-showcase *::after {
+  box-sizing: border-box;
+}
+
+/* zero-specificity reset so the classes below always win */
+:where(.webdesign-showcase) :where(h1, h2, h3, p, dl, dd, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.webdesign-showcase) ul {
+  list-style: none;
+}
+
+:where(.webdesign-showcase) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.webdesign-showcase) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.webdesign-showcase :focus-visible {
+  outline: 2px solid var(--portfolio-blue);
+  outline-offset: 3px;
+}
+
+.webdesign-main-content {
+  flex: 1;
+}
+
+/* ── Title + counts ── */
+.webdesign-intro {
+  padding-top: 64px; /* same space above the title as the Graphic Design page */
+  padding-bottom: 32px;
+}
+
+.webdesign-masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 32px;
+}
+
+.webdesign-masthead-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.webdesign-title {
+  font-family: var(--home-body); /* bold sans, same as the Project Directory heading */
+  font-size: clamp(36px, 6.5vw, 80px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--portfolio-blue);
+}
+
+.webdesign-counts {
+  display: flex;
+  gap: 24px;
+}
+
+.webdesign-count {
+  display: flex;
+  flex-direction: column-reverse; /* label under the number, like the Stitch design */
+}
+
+.webdesign-count-label {
+  color: var(--portfolio-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.webdesign-count-value {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--portfolio-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .webdesign-masthead {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+/* ── Browser window ── */
+.webdesign-stage-area {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 32px;
+}
+
+.browser-stage {
+  overflow: hidden;
+  border: 2px solid var(--portfolio-blue);
+  border-radius: 16px;
+  background: var(--portfolio-surface-lowest);
+}
+
+.browser-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 16px;
+  border-bottom: 2px solid var(--portfolio-blue);
+  background: var(--portfolio-surface-low);
+}
+
+.browser-stage-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.browser-stage-dots span {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--portfolio-blue);
+  border-radius: 50%;
+}
+
+.browser-stage-address {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  text-transform: none;
+}
+
+.browser-stage-visit {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.browser-stage-visit:hover {
+  text-decoration: underline;
+}
+
+/* the live site shown inside the browser window */
+.browser-stage-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--portfolio-surface-lowest);
+}
+
+.browser-stage-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  background: var(--portfolio-blue-container);
+}
+
+/* ── Project tabs ── */
+.project-tab-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .project-tab-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.project-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 2px solid var(--portfolio-blue);
+  border-radius: 16px;
+  background: var(--portfolio-surface-lowest);
+  color: var(--portfolio-blue);
+  text-align: left;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.project-tab:hover {
+  background: var(--portfolio-blue-container);
+}
+
+.project-tab-label {
+  color: var(--portfolio-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.project-tab-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+/* selected tab: same light blue as the selected navbar item */
+.project-tab.is-selected,
+.project-tab.is-selected:hover {
+  background: var(--home-primary-container);
+  color: var(--home-primary);
+}
+
+/* ── Selected project details ── */
+.project-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.project-detail-title {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--portfolio-blue);
+}
+
+.project-detail-description {
+  color: var(--portfolio-text-muted);
+}
+
+.project-detail-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding-inline: 24px;
+  border: 2px solid var(--portfolio-blue);
+  border-radius: 9999px;
+  background: var(--portfolio-blue);
+  color: var(--portfolio-on-blue);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.project-detail-button:hover {
+  background: transparent;
+  color: var(--portfolio-blue);
+}
+
+@media (min-width: 768px) {
+  .project-detail {
+    flex-direction: row;
+    align-items: flex-end; /* button lines up with the bottom of the text and skills */
+    justify-content: space-between;
+  }
+}
+
+/* ── Skills used on the selected project: plain text with thin dividers (no pills) ── */
+.project-detail-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.project-skills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-top: 12px;
+}
+
+.project-skills-label {
+  color: var(--portfolio-text-muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.project-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 4px;
+  overflow: hidden;   /* hides the divider at the start of each line */
+  margin-left: -10px;
+}
+
+.project-skills-list li {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--portfolio-text-muted, var(--home-on-surface-variant)); /* small and grey */
+}
+
+/* a thin line between skills: After Effects | HTML | CSS
+   (the line in front of the first skill on each row is tucked out of sight) */
+.project-skills-list li {
+  margin-left: -1px;
+  padding-inline: 10px;
+  border-left: 1px solid var(--portfolio-divider, var(--home-outline-variant));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-tab,
+  .project-detail-button {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Kept from your original WebDesign.css: Video.jsx still uses these classes
+   (webdesign-main, web-gallery, web-card, web-card-caption, web-thumbnail).
+   Remove this block once the Video page is redesigned too.
+   ========================================================================== */
 .webdesign-main {
   display: flex;
   width: 100%;
@@ -32,7 +378,7 @@
 }
 
 .web-card-caption {
-  font-family:"Abel";
+  font-family: "Abel";
   text-align: center;
   color: var(--salmon);
   font-size: 24px;
@@ -75,4 +421,12 @@
     width: 100%;
     max-width: 500px;
   }
+}
+/* "Visit live site" uses the homepage text-link style (.home-text-link) */
+.project-detail-link {
+  white-space: nowrap;
+}
+
+.home-text-link.project-detail-link:hover span {
+  transform: translate(2px, -2px); /* ↗ nudges up and to the right */
 }

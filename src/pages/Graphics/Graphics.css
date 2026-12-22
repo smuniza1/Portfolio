@@ -1,0 +1,401 @@
+@import url("https://fonts.googleapis.com/css2?family=Abel&family=Arimo:ital,wght@0,400..700;1,400..700&family=Pixelify+Sans:wght@400..700&family=Shrikhand&display=swap");
+
+/* ==========================================================================
+   Graphic design page. Colors, fonts and header come from the homepage
+   (.home-page variables in Home.css). Minimal masonry gallery, no captions.
+   ========================================================================== */
+
+.graphics-main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-block: 64px;
+}
+
+.graphics-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+.graphics-title {
+  font-family: var(--home-body); /* bold sans, same as the Project Directory heading */
+  font-size: clamp(36px, 6.5vw, 80px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--home-primary);
+}
+
+.graphics-intro {
+  max-width: 28rem;
+  color: var(--home-on-surface-variant);
+}
+
+@media (min-width: 768px) {
+  .graphics-title-block {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+/* ── Sections (Brand Projects, Other) ── */
+.graphics-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.graphics-section + .graphics-section {
+  padding-top: 16px;
+}
+
+/* section headings ("Brand Projects", "Other") use the same small pill as the
+   homepage Project Directory (.home-pill.directory-card-header in Home.css) */
+.graphics-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+}
+
+.graphics-section-title {
+  font-family: var(--home-body);
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--home-on-surface); /* near-black, like the headings on the brand pages */
+}
+
+@media (min-width: 768px) {
+  .graphics-section-title {
+    font-size: 36px;
+    line-height: 42px;
+    letter-spacing: -0.5px;
+  }
+}
+
+/* one thumbnail per project */
+.graphics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .graphics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* brand project card: image on top, name + type underneath */
+.graphics-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.graphics-tile {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0; /* sharp corners on all images */
+  overflow: hidden;
+  background: var(--home-surface-lowest);
+}
+
+.graphics-tile-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease-out, opacity 200ms ease-out;
+}
+
+.graphics-card:hover .graphics-tile-image,
+.graphics-card:focus-visible .graphics-tile-image {
+  transform: scale(1.03);
+  opacity: 0.92;
+}
+
+/* one small mono grey line under the image: "NAME / TYPE" */
+.graphics-card-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+
+.graphics-card-name,
+.graphics-card .graphics-card-type {
+  font-family: var(--home-mono);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  color: var(--home-on-surface-variant);
+}
+
+.graphics-card:hover .graphics-card-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.graphics-card .graphics-card-type::before {
+  content: "/";
+  margin-right: 8px;
+  color: var(--home-outline-variant);
+}
+
+/* ── Gallery layout ("Other"): masonry, every image at its real proportions ── */
+.graphics-gallery {
+  columns: 1;
+  column-gap: 32px;
+}
+
+@media (min-width: 600px) {
+  .graphics-gallery {
+    columns: 2;
+  }
+}
+
+@media (min-width: 960px) {
+  .graphics-gallery {
+    columns: 3;
+  }
+}
+
+.graphics-gallery-tile {
+  display: block;
+  width: 100%;
+  margin: 0 0 32px;
+  break-inside: avoid;
+  border-radius: 0; /* sharp corners on all images */
+  overflow: hidden;
+  background: var(--home-surface-lowest);
+  cursor: zoom-in;
+}
+
+.graphics-gallery-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 200ms ease-out;
+}
+
+.graphics-gallery-tile:hover .graphics-gallery-image {
+  opacity: 0.88;
+}
+
+/* videos play in place, so no zoom cursor or hover fade */
+.graphics-gallery-tile--video {
+  cursor: default;
+}
+
+.graphics-gallery-tile--video:hover .graphics-gallery-image {
+  opacity: 1;
+}
+
+/* ── Lightbox ── */
+.graphics-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.graphics-lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 0; /* sharp corners on all images */
+}
+
+.graphics-lightbox-close,
+.graphics-lightbox-arrow {
+  position: absolute;
+  z-index: 5001;
+  color: #fff;
+  line-height: 1;
+}
+
+.graphics-lightbox-close {
+  top: 16px;
+  right: 24px;
+  font-size: 44px;
+}
+
+.graphics-lightbox-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 10px 16px;
+  font-size: 44px;
+}
+
+.graphics-lightbox-arrow--prev {
+  left: 16px;
+}
+
+.graphics-lightbox-arrow--next {
+  right: 16px;
+}
+
+@media (max-width: 768px) {
+  .graphics-lightbox-close {
+    top: 8px;
+    right: 14px;
+    font-size: 34px;
+  }
+
+  .graphics-lightbox-arrow {
+    padding: 8px 10px;
+    font-size: 30px;
+  }
+
+  .graphics-lightbox-arrow--prev {
+    left: 4px;
+  }
+
+  .graphics-lightbox-arrow--next {
+    right: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graphics-tile-image,
+  .graphics-gallery-image {
+    transition: none;
+  }
+
+  .graphics-card:hover .graphics-tile-image,
+  .graphics-card:focus-visible .graphics-tile-image {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Kept from your original Graphics.css: the other pages (About, Photography,
+   Video) still rely on these global header rules and variables.
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+ :root {
+      --navy-blue: #001C99;
+      --golden-yellow: #F4BB29;
+      --background: #f1ece0;
+    }
+
+header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      color: var(--navy-blue);
+}
+  
+
+  #menu-icon {
+      margin: auto;
+      position: absolute;
+      font-size: 40px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+  header h1 {
+      font-size: 40px;
+      font-weight: bold;
+      align-items: center;
+      margin: 0 auto;
+      font-family: Arimo;
+      color: var(--navy-blue);
+      display: flex;
+    }
+
+.div-block-2 {
+  flex-flow: column;
+  justify-content: center; align-items: center; width: 100%;
+  display: inline-flex;
+  position: absolute;
+}
+.video-headers {
+color: #001c99;
+text-align: center;
+width: 100%;
+font-size: 35px;
+}
+.navbar {
+grid-column-gap: 0px;
+grid-row-gap: 0px;
+background-color: #f1ece0;
+flex-flow: row;
+width: 100%;
+height: 40px;
+padding: 1rem 1rem 3rem;
+display: flex;
+position: fixed;
+z-index: 100;
+margin: 0;
+top: 0;
+left: 0;
+right: 0;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+
+.menu-button {
+z-index: 0;
+transform: translate(0, -102px);
+}
+.button {
+grid-column-gap: 0px;
+grid-row-gap: 0px;
+color: #001c99;
+background-color: #3898ec00;
+margin-left: 20px;
+padding: 10px 0;
+font-size: 40px;
+display: inline-flex;
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 0.75rem 1rem;
+  }
+
+  header h1 {
+    font-size: clamp(20px, 6vw, 28px);
+  }
+
+  #menu-icon {
+    font-size: 32px;
+  }
+}
+/* "Brand Projects" / "Other" pills: a little bigger than the homepage ones */
+.graphics-section-header .directory-card-header {
+  height: 34px;
+  padding-inline: 18px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+/* more room between sections (e.g. above "Other"), on top of the 32px page gap */
+.graphics-section + .graphics-section {
+  margin-top: 48px;
+}

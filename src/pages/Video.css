@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Video page. Layout, tabs, details, skills and the link come from
+   WebDesign.css; this file only styles the video player.
+   ========================================================================== */
+
+/* ── Player ── */
+.video-player {
+  overflow: hidden;
+  border: 2px solid var(--home-primary);
+  border-radius: 16px;
+  background: var(--home-primary);
+}
+
+.video-player-screen {
+  position: relative;
+  display: block;
+}
+
+.video-player-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--home-primary-container);
+}
+
+.video-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 88px;
+  height: 88px;
+  border: 2px solid var(--home-primary);
+  border-radius: 50%;
+  background: var(--home-surface);
+  transform: translate(-50%, -50%);
+  transition: transform 200ms ease-out, background-color 150ms ease-out;
+}
+
+.video-play-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-style: solid;
+  border-width: 14px 0 14px 22px;
+  border-color: transparent transparent transparent var(--home-primary);
+  transform: translate(-35%, -50%);
+}
+
+.video-player-screen:hover .video-play-button {
+  background: var(--home-primary-container);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.video-player-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-top: 2px solid var(--home-primary);
+  background: var(--home-surface-low);
+}
+
+.video-player-bar-play {
+  flex-shrink: 0;
+  border-style: solid;
+  border-width: 7px 0 7px 12px;
+  border-color: transparent transparent transparent var(--home-primary);
+}
+
+.video-player-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--home-outline-variant);
+}
+
+.video-player-track-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--home-primary);
+}
+
+.video-player-platform {
+  flex-shrink: 0;
+}
+
+@media (max-width: 599px) {
+  .video-play-button {
+    width: 64px;
+    height: 64px;
+  }
+
+  .video-play-button::after {
+    border-width: 10px 0 10px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-play-button {
+    transition: none;
+  }
+
+  .video-player-screen:hover .video-play-button {
+    transform: translate(-50%, -50%);
+  }
+}

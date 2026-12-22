@@ -1,0 +1,725 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Red+Hat+Mono:wght@500&display=swap");
+
+/* ==========================================================================
+   Shared header (SiteHeader.jsx) and footer (SiteFooter.jsx), plus the colour
+   and font tokens from the Stitch design. Pages other than Home can reuse
+   these; classes are prefixed `topbar-` / `footer-band-` so they can't clash
+   with your older .site-header, .navbar or .button rules.
+   ========================================================================== */
+
+:root {
+  --portfolio-blue: #2238AF;
+  --portfolio-on-blue: #ffffff;
+  --portfolio-blue-container: #dae1ff;
+  --portfolio-on-blue-container: #001849;
+  --portfolio-page: #f1ece0;
+  --portfolio-surface-low: #f1ece0;
+  --portfolio-surface-lowest: #fcf9f2;
+  --portfolio-text: #1c1b18;
+  --portfolio-text-muted: #49463e;
+  --portfolio-divider: #cec6b4;
+
+  --portfolio-font-display: "Bebas Neue", Impact, sans-serif;
+  --portfolio-font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --portfolio-font-mono: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.portfolio-container {
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@media (min-width: 768px) {
+  .portfolio-container {
+    padding-inline: 32px;
+  }
+}
+
+/* Small mono uppercase label used all over the Stitch design */
+.portfolio-label {
+  font-family: var(--portfolio-font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  color: var(--portfolio-blue);
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+:where(.topbar, .footer-band) :where(ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.topbar, .footer-band) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.topbar) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* overrides the bare `header` rules in App.css and Graphics.css */
+.topbar {
+  position: static;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-bottom: 1px solid var(--portfolio-divider);
+  background: var(--portfolio-page);
+  color: var(--portfolio-blue);
+  font-family: var(--portfolio-font-body);
+  box-sizing: border-box;
+}
+
+.topbar *,
+.topbar *::before,
+.topbar *::after,
+.footer-band *,
+.footer-band *::before,
+.footer-band *::after {
+  box-sizing: border-box;
+}
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
+}
+
+.topbar-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 16px;
+  border: 2px solid var(--portfolio-blue);
+  border-radius: 9999px;
+  color: var(--portfolio-blue);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+
+.topbar-brand:hover {
+  background: var(--portfolio-blue-container);
+}
+
+.topbar-availability {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.topbar-availability-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--portfolio-blue);
+}
+
+.topbar-availability-text {
+  color: var(--portfolio-text-muted);
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 16px;
+  border-radius: 9999px;
+  color: var(--portfolio-blue);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.topbar-nav-link:hover {
+  background: var(--portfolio-blue-container);
+}
+
+/* the page you're on */
+.topbar-nav-link.is-current,
+.topbar-nav-link.is-current:hover {
+  background: var(--portfolio-blue);
+  color: var(--portfolio-on-blue);
+}
+
+.topbar-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px;
+  border-radius: 9999px;
+  background: var(--portfolio-blue);
+  color: var(--portfolio-on-blue);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+
+.topbar-cta:hover {
+  background: var(--portfolio-on-blue-container);
+}
+
+.topbar-menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  border-radius: 50%;
+  color: var(--portfolio-blue);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.topbar-menu-toggle:hover {
+  background: var(--portfolio-blue-container);
+}
+
+@media (min-width: 1200px) {
+  .topbar-availability {
+    display: inline-flex;
+  }
+}
+
+/* below this width your existing side menu (the hamburger) takes over */
+@media (max-width: 899px) {
+  .topbar-nav {
+    display: none;
+  }
+
+  .topbar-menu-toggle {
+    display: inline-grid;
+    place-items: center;
+  }
+}
+
+/* ==========================================================================
+   Footer band
+   ========================================================================== */
+.footer-band {
+  width: 100%;
+  padding-block: 32px;
+  border-top: 1px solid var(--portfolio-divider);
+  background: var(--portfolio-page);
+  color: var(--portfolio-blue);
+  font-family: var(--portfolio-font-body);
+  box-sizing: border-box;
+}
+
+.footer-band-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-band-message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-band .portfolio-label {
+  color: var(--portfolio-blue);
+}
+
+.footer-band-eyebrow {
+  opacity: 0.9;
+}
+
+.footer-band-heading {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 36px);
+  line-height: 1.17;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+  color: var(--portfolio-blue);
+}
+
+.footer-band-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px 48px;
+}
+
+/* "CONTACT" / "LOCATION" columns */
+.footer-band-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* headings in blue, the email and location in gray */
+.footer-band .footer-band-column-label {
+  color: var(--portfolio-blue);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.footer-band-column .footer-band-email,
+.footer-band-location {
+  color: var(--home-on-surface-variant, var(--portfolio-text-muted));
+}
+
+.footer-band-location {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.footer-band-email {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-band-email:hover {
+  opacity: 0.8;
+}
+
+.footer-band-link {
+  font: inherit;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding-inline: 24px;
+  border: 2px solid var(--portfolio-blue);
+  border-radius: 9999px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.footer-band-link:hover {
+  background: var(--portfolio-blue);
+  color: var(--portfolio-on-blue);
+}
+
+@media (min-width: 768px) {
+  .footer-band-inner {
+    flex-direction: row;
+    align-items: flex-start; /* "Work with me." lines up with the top of the columns */
+  }
+}
+/* ==========================================================================
+   Shared header (SiteHeader.jsx): highlight the link for the page you're on
+   ========================================================================== */
+.home-nav-link:active,
+.home-nav-link[aria-current="page"],
+.home-nav-link[aria-current="page"]:hover {
+  background: none; /* no pill: the page you're on is just near-black text */
+  color: var(--home-on-surface);
+}
+/* ==========================================================================
+   "Design" hover menu in the header (Graphic Design / Web Design)
+   ========================================================================== */
+.home-nav-dropdown {
+  position: relative;
+}
+
+.home-nav-dropdown-label {
+  cursor: default;
+}
+
+/* stays dark while its menu is open */
+.home-nav-dropdown:hover > .home-nav-dropdown-label,
+.home-nav-dropdown:focus-within > .home-nav-dropdown-label {
+  color: var(--home-on-surface);
+}
+
+/* the Design / Photo-Video label stays near-black while you're on one of its pages */
+.home-nav-dropdown-label.is-current,
+.home-nav-dropdown-label.is-current:hover {
+  background: none;
+  color: var(--home-on-surface);
+}
+
+/* the menu; the top padding bridges the gap so it stays open as the pointer moves down */
+.home-nav .home-nav-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 180px;
+  padding: 12px 0 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 150ms ease-out, transform 150ms ease-out, visibility 150ms;
+}
+
+.home-nav-menu::before {
+  content: "";
+  position: absolute;
+  inset: 8px 0 0;
+  z-index: -1;
+  border: 1px solid var(--home-outline-variant); /* thin, light edge */
+  border-radius: 16px;
+  background: var(--home-surface); /* same as the page background */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.home-nav-menu li {
+  padding: 0 6px;
+}
+
+.home-nav-menu li:first-child {
+  padding-top: 6px;
+}
+
+.home-nav-menu li:last-child {
+  padding-bottom: 6px;
+}
+
+.home-nav-dropdown:hover .home-nav-menu,
+.home-nav-dropdown:focus-within .home-nav-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.home-nav-menu-link {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 4px; /* small rounded highlight, like the Project Directory rows */
+  color: var(--home-primary);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+
+.home-nav-menu-link:hover {
+  background: var(--home-primary-container);
+}
+
+/* pressed, or the page you're on: the same light blue highlight */
+.home-nav-menu-link:active,
+.home-nav-menu-link[aria-current="page"],
+.home-nav-menu-link[aria-current="page"]:hover {
+  background: var(--home-primary-container); /* light blue for the page you're on */
+  color: var(--home-primary);
+}
+
+/* ==========================================================================
+   Page headings: a short thin line after the title, the same length on every page
+   (in place of the old line under the heading)
+   ========================================================================== */
+.graphics-title,
+.webdesign-title,
+.photography-title,
+.video-title,
+.about-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 32px);
+  align-self: stretch; /* full width, so the line has room to run */
+  width: 100%;
+}
+
+.graphics-title::after,
+.webdesign-title::after,
+.photography-title::after,
+.video-title::after,
+.about-title::after {
+  content: "";
+  flex: 0 0 auto;
+  width: clamp(56px, 16vw, 180px); /* same length on every page */
+  height: 1.5px;
+  background: currentColor;
+}
+
+/* Video and Web Design titles sit in a row on wide screens: let them take the spare room */
+.video-masthead-title-group,
+.webdesign-masthead-title-group {
+  flex: 1;
+}
+
+/* ==========================================================================
+   Small screens (under 900px): "Menu" button + dropdown panel.
+   Same pieces as the wide navbar: blue bold links that turn near-black,
+   light blue row highlight like the hover menus, light blue "Get in touch".
+   ========================================================================== */
+/* hidden on wide screens (".home-header" beats the nav-link display in Home.css) */
+.home-header .home-menu-toggle,
+.home-mobile-menu {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .home-page header.home-header {
+    position: relative; /* the panel drops down from the bottom of the bar (beats Home.css's static) */
+    z-index: 100;
+  }
+
+  /* "Menu" / "Close": a plain nav link (blue, near-black on hover or while open) */
+  .home-header .home-menu-toggle {
+    display: inline-flex;
+    margin-right: -8px;
+    cursor: pointer;
+  }
+
+  .home-menu-toggle[aria-expanded="true"] {
+    color: var(--home-on-surface);
+  }
+
+  /* the panel: same cream card, thin edge and soft shadow as the hover menus */
+  .home-mobile-menu.is-open {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 16px;
+    left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 6px 6px;
+    border: 1px solid var(--home-outline-variant);
+    border-radius: 16px;
+    background: var(--home-surface);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    animation: home-mobile-menu-in 150ms ease-out;
+  }
+
+  .home-mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* each section, with a thin line between them like the Project Directory */
+  .home-mobile-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-block: 8px;
+  }
+
+  .home-mobile-group + .home-mobile-group {
+    border-top: 1px solid var(--home-outline-variant);
+  }
+
+  .home-mobile-group:first-child {
+    padding-top: 0;
+  }
+
+  .home-mobile-group ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* small "DESIGN" / "PHOTO/VIDEO" heading over each group */
+  .home-mobile-group-label {
+    padding: 4px 16px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  /* bigger rows, easy to tap */
+  .home-mobile-menu .home-nav-menu-link {
+    padding: 12px 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .home-mobile-cta {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-mobile-menu.is-open {
+    right: 12px;
+    left: 12px;
+  }
+}
+
+/* tablets: a compact dropdown under the Menu button instead of full width */
+@media (min-width: 600px) and (max-width: 899px) {
+  .home-mobile-menu.is-open {
+    left: auto;
+    width: 320px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .home-mobile-menu.is-open {
+    right: 24px;
+  }
+}
+
+@keyframes home-mobile-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-mobile-menu.is-open {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Image viewer (lightbox) buttons on Graphics, brand pages and Photography:
+   thin line icons in a quiet round button. Light blue on hover, like the navbar.
+   ========================================================================== */
+.home-page .lightbox-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(28, 27, 24, 0.35); /* soft dark backing so it stays readable over bright photos */
+  color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  font-size: 0; /* only the icon shows */
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.home-page .lightbox-button:hover,
+.home-page .lightbox-button:focus-visible {
+  border-color: var(--home-primary-container);
+  background: var(--home-primary-container);
+  color: var(--home-primary);
+}
+
+.home-page .lightbox-button:focus-visible {
+  outline: 2px solid var(--home-primary-container);
+  outline-offset: 3px;
+}
+
+/* close button: just the "x", no circle (it sits on the dark backdrop, not on the photo) */
+.home-page [class*="-lightbox-close"].lightbox-button {
+  border-color: transparent;
+  background: none;
+  backdrop-filter: none;
+}
+
+.home-page [class*="-lightbox-close"].lightbox-button:hover,
+.home-page [class*="-lightbox-close"].lightbox-button:focus-visible {
+  border-color: transparent;
+  background: none;
+  color: var(--home-primary-container);
+}
+
+/* a little more breathing room from the screen edges */
+.home-page [class*="-lightbox-close"].lightbox-button {
+  top: 20px;
+  right: 20px;
+}
+
+.home-page [class*="-lightbox-arrow--prev"].lightbox-button {
+  left: 20px;
+}
+
+.home-page [class*="-lightbox-arrow--next"].lightbox-button {
+  right: 20px;
+}
+
+@media (max-width: 768px) {
+  .home-page .lightbox-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .home-page [class*="-lightbox-close"].lightbox-button {
+    top: 12px;
+    right: 12px;
+  }
+
+  .home-page [class*="-lightbox-arrow--prev"].lightbox-button {
+    left: 8px;
+  }
+
+  .home-page [class*="-lightbox-arrow--next"].lightbox-button {
+    right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .lightbox-button {
+    transition: none;
+  }
+}
+/* House icon that links home, in place of the name */
+.home-header .home-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+}
+
+.home-header .home-brand-icon img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
