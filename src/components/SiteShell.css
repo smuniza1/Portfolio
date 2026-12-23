@@ -723,3 +723,60 @@
   height: 40px;
   object-fit: contain;
 }
+
+/* ==========================================================================
+   Mustard yellow accents (#ffbf00): small hints only, blue stays the main colour
+   ========================================================================== */
+:root {
+  --portfolio-mustard: #ffbf00;
+}
+
+.home-page {
+  --home-accent: var(--portfolio-mustard);
+}
+
+/* highlighted text */
+::selection {
+  background: var(--portfolio-mustard);
+  color: var(--portfolio-text);
+}
+
+/* the short line after each page title */
+.graphics-title::after,
+.webdesign-title::after,
+.photography-title::after,
+.video-title::after,
+.about-title::after {
+  height: 3px;
+  background: var(--portfolio-mustard);
+}
+
+/* "View project ->" style links: mustard underline */
+.home-page .home-text-link {
+  text-decoration-color: var(--portfolio-mustard);
+}
+
+/* project cards: mustard edge when you hover */
+.home-page .home-showcase-card {
+  transition: transform 250ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease-out;
+}
+
+.home-page .home-showcase-card:hover {
+  border-color: var(--portfolio-mustard);
+}
+
+/* Project Directory rows: a mustard bar on the left on hover */
+.home-page .home-row-link:hover {
+  box-shadow: inset 3px 0 0 var(--portfolio-mustard);
+}
+
+/* "available" dot in the header */
+.topbar-availability-dot {
+  background: var(--portfolio-mustard);
+}
+
+/* a thin mustard line along the top of the footer */
+.footer-band,
+.home-page footer {
+  border-top: 3px solid var(--portfolio-mustard);
+}
