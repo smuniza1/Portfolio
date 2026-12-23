@@ -213,13 +213,9 @@ export default function Home({ openNav }) {
 
           <div className="home-hero-body">
             <div className="home-hero-copy">
-              <h2 className="home-heading">
+              <h2 className="home-heading home-hero-headline">
                 Multidisciplinary creative building community through brand identity.
               </h2>
-              <p className="home-hero-lead">
-                My work spans across brand design, web design, motion design, illustration, photo, and video.
-                My goal is to not only create, but also build brands that resonate with people.
-              </p>
               <div className="home-hero-actions">
                 <a href="#directory" className="home-text-link">
                   Explore work directory <span aria-hidden="true">↓</span>

@@ -413,12 +413,9 @@
   text-align: center;
 }
 
-.home-hero-lead {
-  max-width: 65ch;
-  font-size: 18px;
-  line-height: 28px;
-  color: var(--home-on-surface-variant);
-  text-wrap: pretty;
+/* hero headline: near-black, so the blue name above stands out */
+.home-heading.home-hero-headline {
+  color: var(--home-on-surface);
 }
 
 .home-hero-actions {
