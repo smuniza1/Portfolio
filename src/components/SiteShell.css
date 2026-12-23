@@ -435,7 +435,7 @@
   display: block;
   padding: 8px 16px;
   border-radius: 4px; /* small rounded highlight, like the Project Directory rows */
-  color: var(--home-primary);
+  color: var(--home-on-surface);
   font-size: 14px;
   line-height: 20px;
   font-weight: 700;

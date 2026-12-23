@@ -127,7 +127,7 @@
   line-height: 17px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--home-primary);
+  color: var(--home-on-surface-variant);
 }
 
 .about-fact dt {

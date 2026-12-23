@@ -28,7 +28,7 @@
   flex-direction: column;
   gap: 16px;
   padding-bottom: 24px;
-  border-bottom: 2px solid var(--home-primary);
+  border-bottom: 2px solid var(--home-outline-variant);
 }
 
 .lif-title-row {
@@ -48,7 +48,7 @@
   display: inline-flex;
   align-items: center;
   padding: 4px 16px;
-  border: 1px solid var(--home-primary);
+  border: 1px solid var(--home-outline-variant);
   border-radius: 9999px;
 }
 
@@ -82,7 +82,7 @@
 }
 
 .lif-client-card {
-  border: 2px solid var(--home-primary);
+  border: 2px solid var(--home-outline-variant);
 }
 
 .lif-summary-card {

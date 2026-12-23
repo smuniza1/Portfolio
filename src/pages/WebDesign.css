@@ -129,7 +129,7 @@
 
 .browser-stage {
   overflow: hidden;
-  border: 2px solid var(--portfolio-blue);
+  border: 2px solid var(--home-outline-variant);
   border-radius: 16px;
   background: var(--portfolio-surface-lowest);
 }
@@ -140,7 +140,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 8px 16px;
-  border-bottom: 2px solid var(--portfolio-blue);
+  border-bottom: 2px solid var(--home-outline-variant);
   background: var(--portfolio-surface-low);
 }
 
@@ -153,7 +153,7 @@
 .browser-stage-dots span {
   width: 12px;
   height: 12px;
-  border: 1px solid var(--portfolio-blue);
+  border: 1px solid var(--home-outline-variant);
   border-radius: 50%;
 }
 
@@ -213,10 +213,10 @@
   flex-direction: column;
   gap: 4px;
   padding: 16px;
-  border: 2px solid var(--portfolio-blue);
+  border: 2px solid var(--home-outline-variant);
   border-radius: 16px;
   background: var(--portfolio-surface-lowest);
-  color: var(--portfolio-blue);
+  color: var(--home-on-surface);
   text-align: left;
   transition: background-color 150ms ease-out, color 150ms ease-out;
 }

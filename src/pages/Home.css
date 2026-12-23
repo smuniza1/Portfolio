@@ -143,7 +143,7 @@
   align-items: center;
   justify-content: center;
   padding: 4px 16px;
-  border: 2px solid var(--home-primary);
+  border: 2px solid var(--home-outline-variant);
   border-radius: 9999px;
   background: var(--home-surface);
   color: var(--home-primary);
@@ -219,7 +219,8 @@
 
 .home-button--outline {
   background: var(--home-surface);
-  color: var(--home-primary);
+  border-color: var(--home-outline-variant);
+  color: var(--home-on-surface);
 }
 
 .home-button--outline:hover {
@@ -247,7 +248,7 @@
   padding: 0;
   border-bottom: 1px solid var(--home-outline-variant);
   background: var(--home-surface);
-  color: var(--home-primary);
+  color: var(--home-on-surface);
 }
 
 .home-header-inner {
@@ -295,7 +296,7 @@
   align-items: center;
   padding: 4px 16px;
   border-radius: 9999px;
-  color: var(--home-primary);
+  color: var(--home-on-surface-variant);
   font-size: 14px;
   line-height: 20px;
   font-weight: 700;
@@ -435,8 +436,9 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: 700;
-  color: var(--home-primary);
+  color: var(--home-on-surface);
   text-decoration: underline;
+  text-decoration-color: var(--home-primary);
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
   transition: text-underline-offset 150ms ease-out;
@@ -469,7 +471,7 @@ a.home-text-link[href="#directory"]:hover span {
   width: 100%;
   max-width: 384px;
   padding: 16px;
-  border: 2px solid var(--home-primary);
+  border: 2px solid var(--home-outline-variant);
   border-radius: 0; /* sharp corners on all images */
   background: var(--home-surface-lowest);
 }
@@ -551,10 +553,10 @@ a.home-text-link[href="#directory"]:hover span {
 
 .home-filter-pill {
   padding: 4px 16px;
-  border: 1px solid var(--home-primary);
+  border: 1px solid var(--home-outline-variant);
   border-radius: 9999px;
   background: var(--home-surface);
-  color: var(--home-primary);
+  color: var(--home-on-surface-variant);
   font-size: 14px;
   line-height: 20px;
   font-weight: 700;
@@ -706,7 +708,7 @@ a.home-text-link[href="#directory"]:hover span {
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 2px solid var(--home-primary);
+  border: 2px solid var(--home-outline-variant);
   border-radius: 16px;
   background: var(--home-surface-lowest);
   transition: transform 250ms cubic-bezier(0.2, 0, 0, 1);
@@ -722,7 +724,7 @@ a.home-text-link[href="#directory"]:hover span {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: top;
-  border-bottom: 2px solid var(--home-primary);
+  border-bottom: 2px solid var(--home-outline-variant);
   background: var(--home-primary-container);
 }
 
@@ -768,7 +770,7 @@ a.home-text-link[href="#directory"]:hover span {
   grid-template-columns: 1fr;
   gap: 32px;
   padding: 32px;
-  border: 2px solid var(--home-primary);
+  border: 2px solid var(--home-outline-variant);
   border-radius: 16px;
   background: var(--home-surface-low);
 }
@@ -805,10 +807,10 @@ a.home-text-link[href="#directory"]:hover span {
 
 .home-toolkit-tags li {
   padding: 4px 16px;
-  border: 1px solid var(--home-primary);
+  border: 1px solid var(--home-outline-variant);
   border-radius: 9999px;
   background: var(--home-surface);
-  color: var(--home-primary);
+  color: var(--home-on-surface-variant);
   font-size: 14px;
   line-height: 20px;
 }
